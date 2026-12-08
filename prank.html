@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مهم: تحديث أمني</title>
+<style>
+  body { margin:0; background:#000; color:#0f0; font-family:monospace;
+         display:flex; flex-direction:column; justify-content:center;
+         align-items:center; height:100vh; text-align:center; }
+  h1 { font-size:2.5em; animation: blink 0.5s infinite; }
+  #log { color:#f00; font-size:1.2em; white-space:pre-line; height:200px; }
+  #gotcha { display:none; color:#fff; font-size:3em; }
+  @keyframes blink { 50% { opacity:0.3; } }
+</style>
+</head>
+<body>
+  <div id="prank">
+    <h1>⚠️ تم اختراق بيانات جهازك ⚠️</h1>
+    <div id="log"></div>
+    <p>جارٍ تسريب الملفات إلى الخادم... لا تغلق الصفحة!</p>
+  </div>
+  <div id="gotcha">😄 مقلب! ولا شيء اخترق، اهدأ 😄</div>
+
+<script>
+  const lines = [
+    "تحميل الملفات الخاصة...",
+    "قراءة كلمات المرور المحفوظة...",
+    "الوصول إلى كاميرا الجهاز...",
+    "إرسال 3.2 جيجابايت إلى خادم خارجي...",
+    "تثبيت برنامج تجسس خفي...",
+  ];
+  let i = 0;
+  const log = document.getElementById("log");
+  const t = setInterval(() => {
+    if (i < lines.length) { log.textContent += lines[i++] + "\n"; }
+    else {
+      clearInterval(t);
+      document.getElementById("prank").style.display = "none";
+      document.getElementById("gotcha").style.display = "block";
+    }
+  }, 1200);
+</script>
+</body>
+</html>
